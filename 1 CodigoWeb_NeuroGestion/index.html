@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroGestión Atacama - Centro Neuropsicológico</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+   
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-box">
+                <img src="Logo.jpg" alt="Logo NeuroGestión" class="logo-img">
+            </div>
+            <div class="titles">
+                <h1>NeuroGestión Atacama</h1>
+                <h2>Centro neuropsicológico</h2>
+            </div>
+        </div>
+        <div class="header-right" style="display: flex; align-items: center; gap: 15px;">
+            <div class="metric-badge" title="Métrica CP08: Total de pacientes registrados">
+                <span>CP08: <strong id="contadorPacientes">0</strong></span>
+            </div>
+            <div class="user-portal-btn" onclick="manejarBotonReservarSuperior()">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>RESERVA TU HORA</span>
+            </div>
+        </div>
+    </header>
+
+    
+    <section class="banner-strip">
+        <div class="strip-img"><img src="foto1.jpg" alt="Consulta"></div>
+        <div class="strip-img"><img src="foto2.jpg" alt="Evaluación"></div>
+        <div class="strip-img"><img src="foto3.jpg" alt="Terapias"></div>
+        <div class="strip-img"><img src="foto4.jpg" alt="Materiales"></div>
+        <div class="action-card login-card" onclick="mostrarSeccion('login')">
+            <p>Mi portal</p>
+            <a href="#login" onclick="event.preventDefault(); mostrarSeccion('login');">Iniciar sesión</a>
+        </div>
+        <div class="action-card register-card" onclick="mostrarSeccion('registro')">
+            <a href="#registro" onclick="event.preventDefault(); mostrarSeccion('registro');">Registrarse</a>
+        </div>
+    </section>
+
+    <!-- Barra de Navegación Me siento muy feliz, lo he logrado-->
+    <nav class="navbar-menu">
+        <ul>
+            <li><a href="#inicio" onclick="mostrarSeccion('inicio'); return false;" class="nav-item active" id="btn-inicio"><i class="fa-solid fa-house"></i> Inicio</a></li>
+            <li><a href="#nosotros" onclick="mostrarSeccion('nosotros'); return false;" class="nav-item" id="btn-nosotros">Nosotros</a></li>
+            <li><a href="#servicios" onclick="mostrarSeccion('servicios'); return false;" class="nav-item" id="btn-servicios">Servicios</a></li>
+            <li><a href="#blogPublico" onclick="mostrarSeccion('blogPublico'); return false;" class="nav-item" id="btn-blogPublico">Blog</a></li>
+            <li><a href="#contacto" onclick="mostrarSeccion('contacto'); return false;" class="nav-item" id="btn-contacto">Contacto</a></li>
+            <li><a href="#reservar" onclick="mostrarSeccion('reservar'); return false;" class="nav-item" id="btn-reservar">Reservar hora</a></li>
+            <li><a href="#loginEspecialista" onclick="mostrarSeccion('loginEspecialista'); return false;" class="nav-item" id="btn-loginEspecialista"><i class="fa-solid fa-user-doctor"></i> Especialistas</a></li>
+        </ul>
+    </nav>
+
+    <!-- Este es el contador de los registros -->
+    <main class="content-container">
+
+        <!-- INICIO -->
+        <section id="inicio" class="vista-seccion">
+                <div class="hero-text" style="text-align: left; line-height: 1.6;">
+                <h2 style="text-align: center;">Comprender tu mente es el primer paso para transformar tu presente.</h2>
+                <p>Ya sea que busques respuestas para el desarrollo de tus hijos o apoyo en la etapa adulta, aquí encontrarás un espacio dedicado a descifrar el funcionamiento del cerebro y recuperar el bienestar.</p>
+                <p>Da el primer paso: curiosea, infórmate y encuentra el acompañamiento que necesitas.</p>
+                <p><strong>¿Qué resolvemos?</strong> Te entregamos respuestas claras y tratamientos de vanguardia que no encuentras fácilmente en la región: realizamos evaluaciones neuropsicológicas profundas y disponemos de innovadoras terapias con cámaras hiperbáricas para potenciar la recuperación cerebral y física. Además, abarcamos la rehabilitación y terapias psicológicas integrales, junto a un fuerte pilar de asesoramiento y acompañamiento continuo para cuidadores, porque sabemos que cuidar a alguien también requiere cuidar de ti.</p>
+
+              </div>
+
+            <div class="gallery-section">
+                <div class="gallery-item"><img src="foto6.jpg" alt="Instalaciones 1"></div>
+                <div class="gallery-item"><img src="foto7.jpg" alt="Instalaciones 2"></div>
+                <div class="gallery-item"><img src="foto8.jpg" alt="Instalaciones 3"></div>
+                <div class="gallery-item"><img src="foto9.jpg" alt="Instalaciones 4"></div>
+                <div class="gallery-item"><img src="foto10.jpg" alt="Instalaciones 5"></div>
+            </div>
+            <div class="bottom-actions">
+                <button class="btn-portal" onclick="mostrarSeccion('login')">Mi portal<br><strong>Iniciar sesión</strong></button>
+                <button class="btn-register" onclick="mostrarSeccion('registro')">Registrarse</button>
+            </div>
+        </section>
+
+        <!-- NOSOTROS -->
+        <section id="nosotros" class="vista-seccion" style="display:none;">
+            <div class="hero-text" style="text-align: left; line-height: 1.6;">
+                <p>Somos un centro de referencia en la región de Atacama, especializado en la salud del sistema nervioso central. Nuestra metodología integra la evaluación neuropsicológica precisa con planes de intervención terapéutica diseñados a medida. A través de un enfoque estructurado y basado en evidencia, acompañamos a cada paciente en su proceso de rehabilitación, integrando rigor científico y excelencia clínica para enfrentar con éxito los desafíos neurocognitivos actuales.</p>
+            </div>
+            <div class="center-img-container" style="text-align: center; margin: 20px 0;">
+                <img src="foto14.jpg" alt="Cerebro" class="feature-img" style="max-width: 250px; border-radius: 8px;">
+            </div>
+            <div class="bottom-actions">
+                <button class="btn-portal" onclick="mostrarSeccion('login')">Mi portal<br><strong>Iniciar sesión</strong></button>
+                <button class="btn-register" onclick="mostrarSeccion('registro')">Registrarse</button>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios" class="vista-seccion" style="display:none;">
+            <h3>Nuestros servicios clínicos especializados</h3>
+            <div class="cards-grid">
+                <div class="info-card">
+                    <h4>Evaluaciones neuropsicológicas</h4>
+                    <p>Proceso clínico para analizar funciones cognitivas (memoria, atención, lenguaje) mediante pruebas estandarizadas, logrando un diagnóstico preciso de trastornos o dificultades de aprendizaje.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Terapias con cámaras hiperbáricas</h4>
+                    <p>Tratamiento médico que administra oxígeno puro a presión para acelerar la regeneración celular, reducir la inflamación y optimizar la recuperación cerebral y física.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Rehabilitación neuropsicológica</h4>
+                    <p>Programa de intervención basado en la neuroplasticidad para recuperar o potenciar las capacidades cognitivas afectadas por lesiones, accidentes o enfermedades.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Terapias psicológicas</h4>
+                    <p>Espacio psicoterapéutico enfocado en brindar contención, herramientas de afrontamiento y equilibrio emocional ante situaciones de crisis o ansiedad.</p>
+                </div>
+                <div class="info-card">
+                    <h4>Atención a cuidadores</h4>
+                    <p>Servicio de orientación y apoyo emocional dirigido a quienes cuidan de familiares dependientes, entregando herramientas para aliviar su desgaste diario.</p>
+                </div>
+            </div>
+            <div class="bottom-actions" style="margin-top: 30px;">
+                <button class="btn-portal" onclick="mostrarSeccion('login')">Mi portal<br><strong>Iniciar sesión</strong></button>
+                <button class="btn-register" onclick="mostrarSeccion('registro')">Registrarse</button>
+            </div>
+        </section>
+
+        <!-- BLOG PÚBLICO -->
+        <section id="blogPublico" class="vista-seccion" style="display:none;">
+            <div class="hero-text" style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <h2 style="font-size: 28px; color: #1a4f8b; margin-bottom: 10px;">Un espacio para aprender, descubrir y cuidarte</h2>
+                <p style="font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 20px;">
+                    Bienvenido a nuestro blog, un puente directo entre la ciencia y tu día a día. Creemos que la información clara es la mejor herramienta para comprender el funcionamiento de la mente, derribar mitos y tomar mejores decisiones sobre nuestra salud y la de nuestros seres queridos.
+                </p>
+                <p style="font-weight: bold; margin-bottom: 20px;">En este espacio encontrarás:</p>
+
+                <div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 30px;">
+                    <div style="border: 1px solid #ccc; padding: 12px 25px; border-radius: 8px; background: #f8f9fa; font-weight: bold; color: #1a4f8b; flex: 1; max-width: 320px;">
+                        Artículos científicos y divulgación
+                    </div>
+                    <div style="border: 1px solid #ccc; padding: 12px 25px; border-radius: 8px; background: #f8f9fa; font-weight: bold; color: #1a4f8b; flex: 1; max-width: 320px;">
+                        Tests de autoevaluación
+                    </div>
+                </div>
+
+                <p style="font-size: 15px; line-height: 1.6; color: #444; margin-bottom: 20px;">
+                    Nuestro objetivo es simple: <strong>educar, inspirar y ofrecer recursos de autoayuda</strong> para que comprendas que cuidar tu cerebro es el primer paso para transformar tu presente.
+                </p>
+                <p style="font-style: italic; color: #1a4f8b; font-weight: bold; margin-bottom: 30px;">
+                    ¡Te invitamos a explorar, leer y responder nuestros tests!
+                </p>
+            </div>
+            <div class="bottom-actions">
+                <button class="btn-portal" onclick="mostrarSeccion('login')">Mi portal<br><strong>Iniciar sesión</strong></button>
+                <button class="btn-register" onclick="mostrarSeccion('registro')">Registrarse</button>
+            </div>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="vista-seccion" style="display:none;">
+            <h3>Contacto</h3>
+            <div class="contacto-container">
+                <div class="contacto-info">
+                    <p><i class="fa-solid fa-house" style="color: #1a4f8b; font-size: 20px;"></i> <strong>Bernardo O'Higgins # 771</strong><br>Oficina N° 5<br>Copiapó, Atacama</p>
+                    <div style="margin-top: 20px;">
+                        <p><strong>Horario de atención:</strong> Lunes a Viernes de 8:00 a 19:00.</p>
+                        <p><i class="fa-solid fa-phone" style="color: #1a4f8b;"></i> +56990538119</p>
+                    </div>
+                </div>
+                <div class="contacto-mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3464.3!2d-70.33!3d-27.36!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9698041c!2sBernardo%20O'Higgins%20771%2C%20Copiap%C3%B3!5e0!3m2!1ses!2scl!4v1700000000000" width="100%" height="300" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESERVAR HORA -->
+        <section id="reservar" class="vista-seccion" style="display:none;">
+            <div class="auth-wrapper">
+                <div class="auth-logo-side" style="padding: 0;">
+                    <img src="foto13.jpg" alt="Ilustración Reserva" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="auth-form-side">
+                    <h3 style="color: #2980b9; text-align: center;">Reservar hora</h3>
+                    <p style="text-align: center; font-size: 14px; margin-bottom: 20px;">Únete a la comunidad del Centro neuropsicológico</p>
+                    <form id="formReservar">
+                        <label>Rut (Chileno con DV o Pasaporte extranjero)</label>
+                        <input type="text" id="reservaRut" required placeholder="Ej: 18123456-K">
+                        <label>Contraseña</label>
+                        <input type="password" id="reservaPass" required placeholder="••••••">
+                        <button type="submit" class="btn-enviar">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRO -->
+        <section id="registro" class="vista-seccion" style="display:none;">
+            <div class="auth-wrapper">
+                <div class="auth-logo-side" style="padding: 0;">
+                    <img src="foto13.jpg" alt="Ilustración Registro" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="auth-form-side">
+                    <h3 style="color: #2980b9; text-align: center;">Portal de registro</h3>
+                    <p style="text-align: center; font-size: 14px; margin-bottom: 20px;">Únete a la comunidad del Centro neuropsicológico</p>
+                    <form id="formRegistro">
+                        <label>Rut (Chileno con DV o Extranjero)</label>
+                        <input type="text" id="regRut" required placeholder="Ej: 18123456-K">
+                        <label>Crear contraseña (6 caracteres)</label>
+                        <input type="password" id="regPass" required placeholder="6 caracteres" maxlength="6">
+                        <label>Repetir Contraseña</label>
+                        <input type="password" id="regPass2" required placeholder="6 caracteres" maxlength="6">
+                        <button type="submit" class="btn-enviar">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!--  LOGIN / MI PORTAL -->
+        <section id="login" class="vista-seccion" style="display:none;">
+            <div class="auth-wrapper">
+                <div class="auth-logo-side" style="padding: 0;">
+                    <img src="foto13.jpg" alt="Ilustración Login" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="auth-form-side">
+                    <h3 style="color: #2980b9; text-align: center;">Mi portal</h3>
+                    <p style="text-align: center; font-size: 14px; margin-bottom: 20px;">Únete a la comunidad del Centro neuropsicológico</p>
+                    <form id="formLogin">
+                        <label>Rut</label>
+                        <input type="text" id="loginRut" required placeholder="Ej: 18123456-K">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPass" required maxlength="6">
+                        <button type="submit" class="btn-enviar">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOGIN ESPECIALISTA -->
+        <section id="loginEspecialista" class="vista-seccion" style="display:none;">
+            <div class="auth-wrapper">
+                <div class="auth-logo-side" style="background: #e2f0d9;">
+                    <i class="fa-solid fa-user-doctor" style="font-size: 64px; color: #385723;"></i>
+                </div>
+                <div class="auth-form-side">
+                    <h3 style="color: #385723; text-align: center;">Portal especialistas</h3>
+                    <p style="text-align: center; font-size: 14px; margin-bottom: 20px;">Ingrese su RUN y su código asignado</p>
+                    <form id="formLoginEsp">
+                        <label>RUN</label>
+                        <input type="text" id="espRun" required placeholder="Ej: 11722827-4">
+                        <label>Código de acceso (Contraseña)</label>
+                        <input type="password" id="espCodigo" required placeholder="Ej: x-1200">
+                        <button type="submit" class="btn-enviar" style="background-color: #d1e7dd; color: #0f5132; border-color: #badbcc;">Ingresar como Especialista</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8.2 VISTA PORTAL ESPECIALISTA -->
+        <section id="portalEspecialista" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box" style="border: 2px solid #385723;">
+                <h3 style="color: #385723; margin-bottom: 15px;"><i class="fa-solid fa-calendar-days"></i> Panel de especialista: Configuración de Horarios</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Determine y habilite los bloques horarios disponibles para que los pacientes puedan agendar sus citas.</p>
+
+                <div class="calendar-container" style="border-color: #385723;">
+                    <div class="calendar-header">
+                        <h4 style="color: #385723; margin-bottom: 10px;">Seleccione fecha para abrir/cerrar turnos</h4>
+                        <input type="date" id="espFechaConfig" class="calendar-select" value="2026-07-24">
+                    </div>
+                    <div style="margin: 20px 0; display: flex; flex-direction: column; gap: 10px;">
+                        <label style="font-weight: bold;">Bloques horarios de atención:</label>
+                        <div style="display: flex; gap: 15px;">
+                            <label><input type="checkbox" id="bloque1650" checked> 16:50 hrs</label>
+                            <label><input type="checkbox" id="bloque1740" checked> 17:40 hrs</label>
+                            <label><input type="checkbox" id="bloque1830" checked> 18:30 hrs</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 25px;">
+                    <button type="button" class="btn-enviar" onclick="guardarHorariosEspecialista()" style="background-color: #385723; color: white; padding: 12px 30px;">Guardar y actualizar agenda</button>
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('inicio')" style="background-color: #ccc; color: #333; margin-top: 10px;">Cerrar sesión especialista</button>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- PORTAL PACIENTE -->
+       
+        <section id="portalPacienteMenu" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box" style="text-align: center; max-width: 500px;">
+                <h3 style="color: #2980b9; margin-bottom: 25px;">Portal paciente</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <button class="btn-portal-menu" onclick="iniciarAgendamientoPaso1()">Agendar hora</button>
+                    <button class="btn-portal-menu" onclick="mostrarSeccion('pacienteBlog')">Blog</button>
+                    <button class="btn-portal-menu" onclick="mostrarSeccion('miCuenta')">Mis datos</button>
+                    <button class="btn-portal-menu" onclick="mostrarSeccion('pacienteCambiarPass')">Cambiar contraseña</button>
+                    <button class="btn-portal-menu" onclick="mostrarSeccion('pacientePoliticas')">Políticas y Términos</button>
+                </div>
+            </div>
+        </section>
+
+        <!--  MI CUENTA: MIS DATOS -->
+        <section id="miCuenta" class="vista-seccion" style="display:none;">
+            <div class="patient-portal-layout">
+                <div class="patient-sidebar">
+                    <button class="sidebar-btn" onclick="iniciarAgendamientoPaso1()">Agendar hora</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteBlog')">Blog</button>
+                    <button class="sidebar-btn active" onclick="mostrarSeccion('miCuenta')">Mis datos</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteCambiarPass')">Cambiar contraseña</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacientePoliticas')">Políticas y Términos</button>
+                </div>
+                <div class="patient-content">
+                    <h3 style="color: #2980b9; margin-bottom: 20px;">Mi cuenta: Mis datos</h3>
+                    <h4 style="margin-bottom: 15px;">Datos personales</h4>
+                    <form id="formDatosPersonales">
+                        <div class="form-row">
+                            <div class="form-group"><label>Nombre</label><input type="text" required></div>
+                            <div class="form-group"><label>Apellido paterno</label><input type="text" required></div>
+                            <div class="form-group"><label>Apellido materno</label><input type="text" required></div>
+                        </div>
+                        <div class="form-row" style="margin-top: 15px; align-items: flex-end;">
+                            <div class="form-group" style="flex: 1.5;"><label>Fecha de nacimiento</label><input type="date" id="inputFechaNac" onchange="calcularEdadAutomatica()" required></div>
+                            <div class="form-group" style="flex: 0.8;"><label>Edad</label><input type="number" id="inputEdadAuto" readonly style="background:#e9ecef; text-align: center;"></div>
+                            <div class="form-group" style="flex: 2;"><label>Teléfono <span style="color:red; font-size:12px;">Campo Obligatorio</span></label><input type="tel" required></div>
+                        </div>
+                        <div style="margin-top: 15px;">
+                            <label>Correo electrónico</label>
+                            <input type="email" id="inputCorreoAncho" style="width: 100%;" required>
+                            <p style="color: red; font-size: 12px; margin-top: 3px;">**Todos los campos son obligatorios</p>
+                        </div>
+                        <div style="margin-top: 20px; display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="checkAutorizacion" required style="width: 20px; height: 20px;">
+                            <label for="checkAutorizacion" style="font-size: 14px; font-weight: bold;">
+                                Autorización de uso de datos
+                            </label>
+                        </div>
+                        <div style="text-align: center; margin-top: 30px;">
+                            <button type="submit" class="btn-enviar" style="padding: 10px 40px; font-size: 16px;">Guardar datos</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!--  BLOG PACIENTE -->
+        <section id="pacienteBlog" class="vista-seccion" style="display:none;">
+            <div class="patient-portal-layout">
+                <div class="patient-sidebar">
+                    <button class="sidebar-btn" onclick="iniciarAgendamientoPaso1()">Agendar hora</button>
+                    <button class="sidebar-btn active" onclick="mostrarSeccion('pacienteBlog')">Blog</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('miCuenta')">Mis datos</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteCambiarPass')">Cambiar contraseña</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacientePoliticas')">Políticas y Términos</button>
+                </div>
+                <div class="patient-content">
+                    <h3 style="color: #2980b9; margin-bottom: 25px;">Blog</h3>
+                    <div class="blog-framed-box">
+                        <div class="blog-columns-grid">
+                            <div class="blog-col">
+                                <div class="blog-col-title">Temas para leer</div>
+                                <div class="blog-item">El estrés</div>
+                                <div class="blog-item">La depresión</div>
+                                <div class="blog-item">Ansiedad</div>
+                                <div class="blog-item">Bournout</div>
+                                <div class="blog-item blank"></div>
+                            </div>
+                            <div class="blog-col">
+                                <div class="blog-col-title">Test</div>
+                                <div class="blog-item" onclick="alert('Abriendo Test: El estrés (Dass 21)')" style="cursor: pointer; color: #1a4f8b; text-decoration: underline;">El estrés (Dass 21)</div>
+                                <div class="blog-item" onclick="alert('Abriendo Test: La depresión')" style="cursor: pointer; color: #1a4f8b; text-decoration: underline;">La depresión</div>
+                                <div class="blog-item" onclick="alert('Abriendo Test: Ansiedad')" style="cursor: pointer; color: #1a4f8b; text-decoration: underline;">Ansiedad</div>
+                                <div class="blog-item" onclick="alert('Abriendo Test: Violencia en mujer')" style="cursor: pointer; color: #1a4f8b; text-decoration: underline;">Violencia en mujer</div>
+                                <div class="blog-item blank"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAMBIAR CONTRASEÑA -->
+        <section id="pacienteCambiarPass" class="vista-seccion" style="display:none;">
+            <div class="patient-portal-layout">
+                <div class="patient-sidebar">
+                    <button class="sidebar-btn" onclick="iniciarAgendamientoPaso1()">Agendar hora</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteBlog')">Blog</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('miCuenta')">Mis datos</button>
+                    <button class="sidebar-btn active" onclick="mostrarSeccion('pacienteCambiarPass')">Cambiar contraseña</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacientePoliticas')">Políticas y Términos</button>
+                </div>
+                <div class="patient-content">
+                    <h3 style="color: #2980b9; margin-bottom: 25px;">Cambiar contraseña</h3>
+                    <div class="security-framed-box">
+                        <h4 style="margin-bottom: 20px; color: #333;">Formulario de seguridad</h4>
+                        <form id="formCambiarPassInterno">
+                            <div class="form-row" style="margin-bottom: 20px;">
+                                <div class="form-group">
+                                    <label>Contraseña actual</label>
+                                    <input type="password" required maxlength="6">
+                                </div>
+                                <div class="form-group">
+                                    <label>Contraseña (6 caracteres)</label>
+                                    <input type="password" id="nuevaPassInt1" required maxlength="6">
+                                </div>
+                            </div>
+                            <div class="form-row" style="margin-bottom: 30px;">
+                                <div class="form-group" style="max-width: 48%;">
+                                    <label>Repetir Contraseña</label>
+                                    <input type="password" id="nuevaPassInt2" required maxlength="6">
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <button type="submit" class="btn-enviar" style="display: inline-block; padding: 10px 30px;">Cambiar contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- POLÍTICAS Y TÉRMINOS -->
+        <section id="pacientePoliticas" class="vista-seccion" style="display:none;">
+            <div class="patient-portal-layout">
+                <div class="patient-sidebar">
+                    <button class="sidebar-btn" onclick="iniciarAgendamientoPaso1()">Agendar hora</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteBlog')">Blog</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('miCuenta')">Mis datos</button>
+                    <button class="sidebar-btn" onclick="mostrarSeccion('pacienteCambiarPass')">Cambiar contraseña</button>
+                    <button class="sidebar-btn active" onclick="mostrarSeccion('pacientePoliticas')">Políticas y Términos</button>
+                </div>
+                <div class="patient-content">
+                    <h3 style="color: #2980b9; margin-bottom: 25px;">Políticas y Términos</h3>
+                    <div class="blog-framed-box" style="padding: 30px;">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <span class="blog-col-title" style="display: inline-block; padding: 8px 30px;">Documentos legales</span>
+                        </div>
+                        <div class="legal-list">
+                            <div class="legal-item" onclick="alert('Abriendo Términos y Condiciones...')">Términos y Condiciones</div>
+                            <div class="legal-item" onclick="alert('Abriendo Política de Cookies...')">Política de Cookies</div>
+                            <div class="legal-item" onclick="alert('Abriendo Términos y Condiciones de Servicios...')">Términos y Condiciones de Servicios</div>
+                            <div class="legal-item" onclick="alert('Abriendo Exención de Responsabilidad...')">Exención de Responsabilidad</div>
+                            <div class="legal-item" onclick="alert('Abriendo Política de Reembolsos / Cambios...')">Política de Reembolsos / Cambios</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       
+        <!-- AGENDAR EN LÍNEA (5 PASOS) -->
+       
+        <!--  1 -->
+        <section id="agendarPaso1" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box">
+                <h3 style="color: #2980b9; margin-bottom: 20px;">Reservar hora en línea</h3>
+                <div class="stepper-indicator">
+                    <div class="step active">1</div><div class="step-line"></div>
+                    <div class="step">2</div><div class="step-line"></div>
+                    <div class="step">3</div><div class="step-line"></div>
+                    <div class="step">4</div><div class="step-line"></div>
+                    <div class="step">5</div>
+                </div>
+                <form id="formPaso1" style="margin-top: 30px;">
+                    <label style="font-weight: bold; font-size: 16px;">Ingrese rut</label>
+                    <div style="display: flex; gap: 10px; margin-top: 10px; max-width: 400px;">
+                        <input type="text" id="valRutAgendar" required placeholder="Ej: 18123456" style="flex: 3; padding: 10px;">
+                        <input type="text" id="valDvAgendar" required placeholder="K" maxlength="1" style="flex: 1; padding: 10px; text-align: center;">
+                    </div>
+                    <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                        <button type="button" class="btn-enviar" onclick="mostrarSeccion('portalPacienteMenu')" style="background: #ccc; color: #333;">Volver</button>
+                        <button type="submit" class="btn-enviar">Siguiente</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2 -->
+        <section id="agendarPaso2" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box">
+                <h3 style="color: #2980b9; margin-bottom: 20px;">Reservar hora en línea</h3>
+                <div class="stepper-indicator">
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step active">2</div><div class="step-line"></div>
+                    <div class="step">3</div><div class="step-line"></div>
+                    <div class="step">4</div><div class="step-line"></div>
+                    <div class="step">5</div>
+                </div>
+                <h4 style="margin: 25px 0 15px 0; color: #1a4f8b;">Seleccione servicio</h4>
+                <div class="services-grid">
+                    <button class="service-btn" onclick="seleccionarServicio('Evaluación neuropsicológica')">Evaluación neuropsicológica</button>
+                    <button class="service-btn" onclick="seleccionarServicio('Rehabilitación neuropsicológica')">Rehabilitación neuropsicológica</button>
+                    <button class="service-btn" onclick="seleccionarServicio('Terapias con cámaras hiperbáricas')">Terapias con cámaras hiperbáricas</button>
+                    <button class="service-btn" onclick="seleccionarServicio('Terapias psicológicas')">Terapias psicológicas</button>
+                    <button class="service-btn" onclick="seleccionarServicio('Atención a cuidadores')">Atención a cuidadores</button>
+                </div>
+                <div style="margin-top: 30px;">
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('agendarPaso1')" style="background: #ccc; color: #333;">Volver</button>
+                </div>
+            </div>
+        </section>
+
+        <!--  2.1 -->
+        <section id="agendarPasoProfesional" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box">
+                <h3 style="color: #2980b9; margin-bottom: 20px;">Reservar hora en línea</h3>
+                <div class="stepper-indicator">
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step active">2</div><div class="step-line"></div>
+                    <div class="step">3</div><div class="step-line"></div>
+                    <div class="step">4</div><div class="step-line"></div>
+                    <div class="step">5</div>
+                </div>
+                <div style="display: flex; gap: 30px; margin-top: 25px; align-items: center;">
+                    <div style="background: #eaf4fc; padding: 15px; border-radius: 8px; border: 1px solid #bce8f1; font-weight: bold; color: #1a4f8b;" id="lblServicioElegido">
+                        Terapias psicológicas
+                    </div>
+                    <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+                        <h4 style="color: #1a4f8b;">Seleccione profesional</h4>
+                        <button class="service-btn" onclick="seleccionarProfesional('Carlos Rojas')">Carlos Rojas</button>
+                        <button class="service-btn" onclick="seleccionarProfesional('Mariela Castro')">Mariela Castro</button>
+                        <button class="service-btn" onclick="seleccionarProfesional('Elias Yai')">Elias Yai</button>
+                    </div>
+                </div>
+                <div style="margin-top: 30px;">
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('agendarPaso2')" style="background: #ccc; color: #333;">Volver</button>
+                </div>
+            </div>
+        </section>
+
+        <!--  3 -->
+        <section id="agendarPaso3" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box">
+                <h3 style="color: #2980b9; margin-bottom: 20px;">Reservar hora en línea</h3>
+                <div class="stepper-indicator">
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step active">3</div><div class="step-line"></div>
+                    <div class="step">4</div><div class="step-line"></div>
+                    <div class="step">5</div>
+                </div>
+                <h4 style="margin: 20px 0 10px 0; color: #1a4f8b;">Seleccione la fecha y hora</h4>
+
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <select id="selectMesAnio" class="calendar-select">
+                            <option value="Julio 2026">Julio 2026</option>
+                            <option value="Agosto 2026">Agosto 2026</option>
+                        </select>
+                    </div>
+                    <div class="days-strip" id="stripDias"></div>
+                    <div class="hours-strip" id="stripHoras">
+                        <div class="hour-chip" id="chip1650" onclick="seleccionarHoraSlot(this, '16:50')">16:50</div>
+                        <div class="hour-chip selected" id="chip1740" onclick="seleccionarHoraSlot(this, '17:40')">17:40</div>
+                        <div class="hour-chip" id="chip1830" onclick="seleccionarHoraSlot(this, '18:30')">18:30</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('agendarPaso2')" style="background: #ccc; color: #333;">Volver</button>
+                    <button type="button" class="btn-enviar" onclick="irAPaso4Autorizacion()">Continuar</button>
+                </div>
+            </div>
+        </section>
+
+        <!--  4 -->
+        <section id="agendarPaso4" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box auth-guapeton-box">
+                <div class="stepper-indicator" style="margin-bottom: 20px;">
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step done">✓</div><div class="step-line active"></div>
+                    <div class="step active">4</div><div class="step-line"></div>
+                    <div class="step">5</div>
+                </div>
+                <h3 style="color: #1a4f8b; margin-bottom: 10px;">Autorización de datos</h3>
+                <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Lea las instrucciones antes de confirmar su reserva clínica.</p>
+
+                <div class="auth-box-card">
+                    <h4>Autorización uso de datos</h4>
+                    <p>Al reservar mi cita médica, autorizo a Centro NeuroGestión Atacama a utilizar mis datos personales según lo estipulado en Términos y Condiciones para fines de gestión clínica y agendamiento.</p>
+                </div>
+
+                <div class="recaptcha-mock">
+                    <input type="checkbox" id="checkRobot" style="width: 22px; height: 22px; cursor: pointer;">
+                    <label for="checkRobot" style="font-weight: 500; font-size: 15px;">No soy un robot</label>
+                    <i class="fa-solid fa-rotate-right" style="margin-left: auto; color: #1a4f8b; font-size: 20px;"><span>reCAPTCHA</span></i>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; justify-content: space-between;">
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('agendarPaso3')" style="background: #ccc; color: #333;">Volver</button>
+                    <button type="button" class="btn-enviar" onclick="finalizarAgendamientoReserva()" style="background-color: #2980b9; color: white; padding: 10px 35px;">Agendar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="agendarPaso5" class="vista-seccion" style="display:none;">
+            <div class="cuenta-box" style="border: 2px solid #1a4f8b; max-width: 800px; text-align: center;">
+                <div style="margin-bottom: 20px;">
+                    <img src="foto12.jpg" alt="Éxito" style="max-width: 120px;">
+                </div>
+                <h3 style="color: #1a4f8b; margin-bottom: 15px;">¡Bienvenido al portal paciente!</h3>
+                <h3 style="text-align: center; color: #1a4f8b; margin-bottom: 25px;" id="tituloComprobanteServicio">Reserva tu hora aquí</h3>
+
+                <h4 style="border-bottom: 2px solid #1a4f8b; padding-bottom: 5px; margin-bottom: 15px; color: #333; text-align: left;">Información de su cita</h4>
+
+                <table class="comprobante-table" style="text-align: left;">
+                    <tr>
+                        <td style="font-weight: bold; width: 40%;">Servicio Clínico</td>
+                        <td id="compServicio">Intervención Psicológica</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Código de reserva</td>
+                        <td id="compCodigo" style="color: #1a4f8b; font-weight: bold;">74948853</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Fecha</td>
+                        <td id="compFecha">24/07/2026</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Hora</td>
+                        <td id="compHora">17:40</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Profesional</td>
+                        <td id="compProfesional">Carlos Rojas</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Indicación(es)</td>
+                        <td style="font-size: 13px; line-height: 1.4;">
+                            Valor de la consulta $50.000. El pago debe ser realizado al menos 24 horas antes a través de transferencia bancaria o webpay.
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn-enviar" onclick="mostrarSeccion('portalPacienteMenu')" style="padding: 10px 40px; background-color: #27ae60; color: white;">Finalizar y Volver al Portal</button>
+                </div>
+            </div>
+        </section>
+
+        <!--  CONTRASEÑA -->
+        <section id="recuperarPass" class="vista-seccion" style="display:none;">
+            <div class="auth-wrapper">
+                <div class="auth-logo-side" style="padding: 0;">
+                    <img src="foto13.jpg" alt="Ilustración Recuperar" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="auth-form-side">
+                    <h3 style="color: #2980b9; margin-bottom: 15px; text-align: center;">Olvidé mi contraseña</h3>
+                    <form id="formRecuperar">
+                        <label>Rut</label>
+                        <input type="text" id="recRut" required placeholder="Ej: 18123456-K">
+                        <label>Correo</label>
+                        <input type="email" required>
+                        <label>Fecha de nacimiento</label>
+                        <input type="date" required>
+                        <label>Nueva contraseña (6 caracteres)</label>
+                        <input type="password" id="recPass1" required maxlength="6">
+                        <label>Repetir Contraseña</label>
+                        <input type="password" id="recPass2" required maxlength="6">
+                        <button type="submit" class="btn-enviar" style="padding: 10px 30px;">Guardar datos</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
